@@ -1,0 +1,79 @@
+1. Learn and Practice Virtual Environments(venv)
+2. Learn and Practice PIP commands.
+‌
+
+
+Python Virtual Environment (venv) Guide
+1. What is a Virtual Environment?
+A virtual environment (venv) is an isolated Python environment that allows you to manage dependencies for different projects separately. This helps prevent conflicts between packages used in different projects.
+For example:
+- Project A may use Django 3.2
+- Project B may use Django 5.0
+Using a virtual environment, both can coexist on the same system without any conflict.
+
+
+2. Why Use a Virtual Environment?
+- Keeps dependencies isolated per project.
+- Avoids version conflicts between packages.
+- Simplifies deployment and sharing of code.
+- Prevents modification of global Python installation.
+
+
+step 1---------->python -m venv myenv 
+step 2----------><ENV_NAME>\Scripts\activate
+step 3---------->(<ENV_NAME>\) C:\Users\YourName>
+            
+
+
+
+
+
+
+4. Activating the Virtual Environment
+•	Windows:
+<ENV_NAME>\Scripts\activate
+
+
+•	Once activated, you’ll see the environment name in your terminal prompt:
+(<ENV_NAME>\) C:\Users\YourName>
+
+
+5. Installing Packages Inside venv
+After activation, you can install packages using pip:
+pip install package_name
+Examples:
+pip install requests
+pip install django
+To install multiple packages from a requirements file:
+pip install -r requirements.txt
+
+
+6. Listing Installed Packages
+To list all installed packages:
+pip list
+To check a specific package version:
+pip show package_name
+
+
+7. Freezing Requirements
+To export the list of installed packages (for sharing or deployment):
+pip freeze > requirements.txt
+Then others can install the same dependencies by running:
+pip install -r requirements.txt
+
+
+8. Deactivating the Virtual Environment
+To deactivate the virtual environment and return to the global Python:
+deactivate
+
+
+
+9. Deleting the Virtual Environment
+To remove the environment completely, simply delete the folder:
+rm -rf myenv
+(Use rmdir /s myenv in Windows Command Prompt.)
+10. Common Issues and Fixes
+- Command not found: Ensure you used the correct path (e.g., myenv\Scripts\activate on Windows).
+- Permissions error: Run the command prompt as Administrator or use sudo on Linux/macOS.
+- Package not found: Update pip with pip install --upgrade pip.
+
